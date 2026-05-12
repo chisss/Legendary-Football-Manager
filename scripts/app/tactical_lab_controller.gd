@@ -119,7 +119,7 @@ func _on_run_button_pressed() -> void:
 		_selected_id(home_team_option),
 		_selected_id(away_team_option),
 		_selected_id(tactic_option),
-		Time.get_unix_time_from_system(),
+		int(Time.get_unix_time_from_system()),
 		_tactic_overrides()
 	)
 	_render_result(result)

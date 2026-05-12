@@ -20,6 +20,7 @@ func _run_all() -> void:
 	_test_required_files()
 	_test_static_data()
 	_test_save_service()
+	_test_tactical_lab_scene_runtime()
 	_run_test_script("res://tests/simulation/test_tactical_lab.gd")
 
 
@@ -58,6 +59,29 @@ func _test_save_service() -> void:
 	_expect(save_data.get("schema_version") == save_service.CURRENT_SCHEMA_VERSION, "new saves should use current schema version")
 	_expect(save_service.validate_save(save_data), "new saves should validate")
 	save_service.queue_free()
+
+
+func _test_tactical_lab_scene_runtime() -> void:
+	var packed_scene = load("res://scenes/ui/tactical_lab.tscn")
+	_expect(packed_scene != null, "tactical lab scene should load")
+	if packed_scene == null:
+		return
+
+	var scene = packed_scene.instantiate()
+	get_root().add_child(scene)
+	var run_button := scene.get_node_or_null("%RunButton") as Button
+	var commentary_text := scene.get_node_or_null("%CommentaryText") as RichTextLabel
+	var report_text := scene.get_node_or_null("%ReportText") as RichTextLabel
+	_expect(run_button != null, "tactical lab run button should exist")
+	_expect(commentary_text != null, "tactical lab commentary panel should exist")
+	_expect(report_text != null, "tactical lab report panel should exist")
+	if run_button != null:
+		run_button.pressed.emit()
+	if commentary_text != null:
+		_expect(not commentary_text.text.contains("等待"), "run button should render commentary")
+	if report_text != null:
+		_expect(not report_text.text.contains("等待"), "run button should render report")
+	scene.queue_free()
 
 
 func _expect(condition: bool, message: String) -> void:
