@@ -26,6 +26,7 @@ EventBus="*res://scripts/services/event_bus.gd"
 DataRepository="*res://scripts/services/data_repository.gd"
 SaveService="*res://scripts/services/save_service.gd"
 GameSession="*res://scripts/services/game_session.gd"
+TacticalLabService="*res://scripts/services/tactical_lab_service.gd"
 
 [display]
 

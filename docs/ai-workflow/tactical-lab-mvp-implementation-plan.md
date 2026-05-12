@@ -190,23 +190,23 @@ Expected: PASS for commentary and report tests.
 - Modify: `project.godot`
 - Test: `tests/simulation/test_tactical_lab.gd`
 
-- [ ] **Step 1: Write failing integration test**
+- [x] **Step 1: Write failing integration test**
 
 Assert `TacticalLabService.run_experiment(home_id, away_id, tactic_id, seed)` returns score, events, commentary, report, and fit summary.
 
-- [ ] **Step 2: Run test to verify failure**
+- [x] **Step 2: Run test to verify failure**
 
 Expected: FAIL because service is not registered.
 
-- [ ] **Step 3: Implement service**
+- [x] **Step 3: Implement service**
 
 Load teams from `DataRepository`, calculate fit for selected slots, run simulator, build commentary and report, return one result dictionary.
 
-- [ ] **Step 4: Register Autoload**
+- [x] **Step 4: Register Autoload**
 
 Add `TacticalLabService="*res://scripts/services/tactical_lab_service.gd"` to `project.godot`.
 
-- [ ] **Step 5: Run tests**
+- [x] **Step 5: Run tests**
 
 Expected: PASS for integration test.
 

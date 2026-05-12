@@ -18,6 +18,7 @@ func run() -> Array[String]:
 	_test_staged_simulator_pressing_changes_events()
 	_test_commentary_builder_outputs_minute_text()
 	_test_report_builder_summarizes_reason_tags()
+	_test_tactical_lab_service_runs_experiment()
 	return failures
 
 
@@ -226,6 +227,25 @@ func _test_report_builder_summarizes_reason_tags() -> void:
 		_expect(report.has(key), "赛后报告必须包含字段: %s" % key)
 	_expect(_array_text_contains(report.get("tactical_takeaways", []), "high_press"), "赛后报告应汇总 high_press 原因标签")
 	_expect(report.get("recommendations", []).size() > 0, "赛后报告应给出调整建议")
+
+
+func _test_tactical_lab_service_runs_experiment() -> void:
+	var autoload_path := str(ProjectSettings.get_setting("autoload/TacticalLabService", ""))
+	_expect(autoload_path == "*res://scripts/services/tactical_lab_service.gd", "TacticalLabService 必须注册为 Autoload")
+
+	var script = load("res://scripts/services/tactical_lab_service.gd")
+	_expect(script != null, "TacticalLabService 脚本必须存在")
+	if script == null:
+		return
+
+	var service = script.new()
+	var result: Dictionary = service.run_experiment("club_legend_city", "club_iron_harbor", "tactic_attacking_433", 20260512)
+	for key in ["score", "events", "commentary", "report", "fit_summary"]:
+		_expect(result.has(key), "TacticalLabService 结果必须包含字段: %s" % key)
+	_expect(result.get("events", []).size() > 0, "TacticalLabService 应返回比赛事件")
+	_expect(result.get("commentary", []).size() > 0, "TacticalLabService 应返回文字直播")
+	_expect(result.get("fit_summary", []).size() > 0, "TacticalLabService 应返回适配度摘要")
+	service.free()
 
 
 func _load_items(path: String) -> Array:
