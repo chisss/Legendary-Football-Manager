@@ -5,17 +5,47 @@
       "id": "tactic_balanced_442",
       "name": "Balanced 4-4-2",
       "formation": "4-4-2",
+      "formation_id": "4-4-2",
       "mentality": "balanced",
       "pressing": 50,
-      "tempo": 50
+      "tempo": 50,
+      "team_tactic": {"mentality":"balanced","pressing":50,"tempo":50,"passing_risk":45,"attacking_width":55,"defensive_line":50,"compactness":55},
+      "slots": [
+        {"slot_id":"gk","position":"GK","player_id":"","behavior":{"forward_runs":5,"drop_deep":20,"inside_cut":0,"byline_runs":0,"passing_safety":75,"risk_taking":20,"shooting_desire":0,"pressing_participation":10,"defensive_discipline":90,"freedom":10}},
+        {"slot_id":"dr","position":"DR","player_id":"","behavior":{"forward_runs":55,"drop_deep":25,"inside_cut":10,"byline_runs":60,"passing_safety":60,"risk_taking":35,"shooting_desire":15,"pressing_participation":50,"defensive_discipline":70,"freedom":30}},
+        {"slot_id":"dc_right","position":"DC","player_id":"","behavior":{"forward_runs":15,"drop_deep":45,"inside_cut":0,"byline_runs":0,"passing_safety":70,"risk_taking":20,"shooting_desire":10,"pressing_participation":45,"defensive_discipline":85,"freedom":15}},
+        {"slot_id":"dc_left","position":"DC","player_id":"","behavior":{"forward_runs":15,"drop_deep":45,"inside_cut":0,"byline_runs":0,"passing_safety":70,"risk_taking":20,"shooting_desire":10,"pressing_participation":45,"defensive_discipline":85,"freedom":15}},
+        {"slot_id":"dl","position":"DL","player_id":"","behavior":{"forward_runs":55,"drop_deep":25,"inside_cut":10,"byline_runs":60,"passing_safety":60,"risk_taking":35,"shooting_desire":15,"pressing_participation":50,"defensive_discipline":70,"freedom":30}},
+        {"slot_id":"mr","position":"MR","player_id":"","behavior":{"forward_runs":60,"drop_deep":25,"inside_cut":35,"byline_runs":65,"passing_safety":50,"risk_taking":50,"shooting_desire":45,"pressing_participation":55,"defensive_discipline":55,"freedom":45}},
+        {"slot_id":"mc_right","position":"MC","player_id":"","behavior":{"forward_runs":45,"drop_deep":45,"inside_cut":25,"byline_runs":15,"passing_safety":55,"risk_taking":45,"shooting_desire":35,"pressing_participation":55,"defensive_discipline":60,"freedom":45}},
+        {"slot_id":"mc_left","position":"MC","player_id":"","behavior":{"forward_runs":35,"drop_deep":55,"inside_cut":20,"byline_runs":10,"passing_safety":65,"risk_taking":35,"shooting_desire":25,"pressing_participation":60,"defensive_discipline":70,"freedom":35}},
+        {"slot_id":"ml","position":"ML","player_id":"","behavior":{"forward_runs":60,"drop_deep":25,"inside_cut":35,"byline_runs":65,"passing_safety":50,"risk_taking":50,"shooting_desire":45,"pressing_participation":55,"defensive_discipline":55,"freedom":45}},
+        {"slot_id":"st_right","position":"ST","player_id":"","behavior":{"forward_runs":75,"drop_deep":20,"inside_cut":35,"byline_runs":5,"passing_safety":40,"risk_taking":55,"shooting_desire":75,"pressing_participation":55,"defensive_discipline":35,"freedom":45}},
+        {"slot_id":"st_left","position":"ST","player_id":"","behavior":{"forward_runs":65,"drop_deep":35,"inside_cut":30,"byline_runs":5,"passing_safety":45,"risk_taking":45,"shooting_desire":70,"pressing_participation":50,"defensive_discipline":35,"freedom":40}}
+      ]
     },
     {
       "id": "tactic_attacking_433",
       "name": "Attacking 4-3-3",
       "formation": "4-3-3",
+      "formation_id": "4-3-3",
       "mentality": "attacking",
       "pressing": 68,
-      "tempo": 64
+      "tempo": 64,
+      "team_tactic": {"mentality":"attacking","pressing":68,"tempo":64,"passing_risk":62,"attacking_width":70,"defensive_line":65,"compactness":48},
+      "slots": [
+        {"slot_id":"gk","position":"GK","player_id":"","behavior":{"forward_runs":5,"drop_deep":20,"inside_cut":0,"byline_runs":0,"passing_safety":65,"risk_taking":30,"shooting_desire":0,"pressing_participation":10,"defensive_discipline":90,"freedom":15}},
+        {"slot_id":"dr","position":"DR","player_id":"","behavior":{"forward_runs":70,"drop_deep":20,"inside_cut":15,"byline_runs":75,"passing_safety":50,"risk_taking":45,"shooting_desire":18,"pressing_participation":65,"defensive_discipline":58,"freedom":45}},
+        {"slot_id":"dc_right","position":"DC","player_id":"","behavior":{"forward_runs":18,"drop_deep":40,"inside_cut":0,"byline_runs":0,"passing_safety":62,"risk_taking":28,"shooting_desire":10,"pressing_participation":58,"defensive_discipline":78,"freedom":20}},
+        {"slot_id":"dc_left","position":"DC","player_id":"","behavior":{"forward_runs":18,"drop_deep":40,"inside_cut":0,"byline_runs":0,"passing_safety":62,"risk_taking":28,"shooting_desire":10,"pressing_participation":58,"defensive_discipline":78,"freedom":20}},
+        {"slot_id":"dl","position":"DL","player_id":"","behavior":{"forward_runs":70,"drop_deep":20,"inside_cut":15,"byline_runs":75,"passing_safety":50,"risk_taking":45,"shooting_desire":18,"pressing_participation":65,"defensive_discipline":58,"freedom":45}},
+        {"slot_id":"dm","position":"DM","player_id":"","behavior":{"forward_runs":25,"drop_deep":65,"inside_cut":10,"byline_runs":5,"passing_safety":68,"risk_taking":35,"shooting_desire":20,"pressing_participation":68,"defensive_discipline":78,"freedom":35}},
+        {"slot_id":"mc_right","position":"MC","player_id":"","behavior":{"forward_runs":55,"drop_deep":40,"inside_cut":30,"byline_runs":15,"passing_safety":50,"risk_taking":60,"shooting_desire":45,"pressing_participation":68,"defensive_discipline":55,"freedom":60}},
+        {"slot_id":"mc_left","position":"MC","player_id":"","behavior":{"forward_runs":55,"drop_deep":40,"inside_cut":30,"byline_runs":15,"passing_safety":50,"risk_taking":60,"shooting_desire":45,"pressing_participation":68,"defensive_discipline":55,"freedom":60}},
+        {"slot_id":"amr","position":"AMR","player_id":"","behavior":{"forward_runs":75,"drop_deep":20,"inside_cut":75,"byline_runs":45,"passing_safety":40,"risk_taking":70,"shooting_desire":68,"pressing_participation":62,"defensive_discipline":42,"freedom":75}},
+        {"slot_id":"aml","position":"AML","player_id":"","behavior":{"forward_runs":75,"drop_deep":20,"inside_cut":75,"byline_runs":45,"passing_safety":40,"risk_taking":70,"shooting_desire":68,"pressing_participation":62,"defensive_discipline":42,"freedom":75}},
+        {"slot_id":"st","position":"ST","player_id":"","behavior":{"forward_runs":80,"drop_deep":25,"inside_cut":35,"byline_runs":5,"passing_safety":35,"risk_taking":60,"shooting_desire":82,"pressing_participation":68,"defensive_discipline":35,"freedom":55}}
+      ]
     }
   ]
 }

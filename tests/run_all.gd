@@ -20,6 +20,7 @@ func _run_all() -> void:
 	_test_required_files()
 	_test_static_data()
 	_test_save_service()
+	_run_test_script("res://tests/simulation/test_tactical_lab.gd")
 
 
 func _test_project_settings() -> void:
@@ -62,3 +63,17 @@ func _test_save_service() -> void:
 func _expect(condition: bool, message: String) -> void:
 	if not condition:
 		failures.append(message)
+
+
+func _run_test_script(path: String) -> void:
+	var script = load(path)
+	if script == null:
+		failures.append("无法加载测试脚本: %s" % path)
+		return
+
+	var suite = script.new()
+	if not suite.has_method("run"):
+		failures.append("测试脚本缺少 run 方法: %s" % path)
+		return
+
+	failures.append_array(suite.run())

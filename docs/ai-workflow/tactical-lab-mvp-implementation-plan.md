@@ -45,24 +45,24 @@ Modify:
 - Create: `scripts/domain/models/tactic_model.gd`
 - Test: `tests/simulation/test_tactical_lab.gd`
 
-- [ ] **Step 1: Write failing data-shape tests**
+- [x] **Step 1: Write failing data-shape tests**
 
 Add tests that load players and tactics, then assert every player has `positions`, `attributes`, `preferences`, and `condition`; every tactic has `team_tactic` and `slots`.
 
-- [ ] **Step 2: Run test to verify failure**
+- [x] **Step 2: Run test to verify failure**
 
 Run: `/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/run_all.gd`  
 Expected: FAIL because current seed data lacks the expanded fields.
 
-- [ ] **Step 3: Expand seed data**
+- [x] **Step 3: Expand seed data**
 
 Give each player full attribute, preference, and condition dictionaries. Give tactics `team_tactic` values and slot definitions for at least one formation.
 
-- [ ] **Step 4: Add model constructors**
+- [x] **Step 4: Add model constructors**
 
 `PlayerModel.from_dict(data)` returns normalized player data. `TacticModel.from_dict(data)` returns normalized team tactic and slots.
 
-- [ ] **Step 5: Run tests**
+- [x] **Step 5: Run tests**
 
 Run the headless command again. Expected: PASS for data-shape tests.
 
