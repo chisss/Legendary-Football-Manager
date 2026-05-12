@@ -166,19 +166,19 @@ Expected: PASS for determinism and pressing influence tests.
 - Create: `scripts/services/report_builder.gd`
 - Test: `tests/simulation/test_tactical_lab.gd`
 
-- [ ] **Step 1: Write failing output tests**
+- [x] **Step 1: Write failing output tests**
 
 Assert commentary contains minute and event text. Assert report aggregates `reason_tags` into tactical takeaways and recommendations.
 
-- [ ] **Step 2: Run test to verify failure**
+- [x] **Step 2: Run test to verify failure**
 
 Expected: FAIL because builders do not exist.
 
-- [ ] **Step 3: Implement builders**
+- [x] **Step 3: Implement builders**
 
 `CommentaryBuilder.build(events)` returns ordered text entries. `ReportBuilder.build(result)` returns `summary`, `key_stats`, `tactical_takeaways`, `player_notes`, and `recommendations`.
 
-- [ ] **Step 4: Run tests**
+- [x] **Step 4: Run tests**
 
 Expected: PASS for commentary and report tests.
 

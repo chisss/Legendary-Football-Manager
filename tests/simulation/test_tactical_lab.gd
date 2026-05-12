@@ -16,6 +16,8 @@ func run() -> Array[String]:
 	_test_match_event_factory_shape()
 	_test_staged_simulator_repeats_same_seed()
 	_test_staged_simulator_pressing_changes_events()
+	_test_commentary_builder_outputs_minute_text()
+	_test_report_builder_summarizes_reason_tags()
 	return failures
 
 
@@ -190,6 +192,42 @@ func _test_staged_simulator_pressing_changes_events() -> void:
 	_expect(high_press_count > low_press_count, "高压迫战术应比低压迫战术产生更多 high_press 事件")
 
 
+func _test_commentary_builder_outputs_minute_text() -> void:
+	var script = load("res://scripts/services/commentary_builder.gd")
+	_expect(script != null, "CommentaryBuilder 脚本必须存在")
+	if script == null:
+		return
+
+	var commentary: Array = script.build([{
+		"minute": 12,
+		"phase": "finish_chance",
+		"team_id": "home",
+		"event_type": "shot",
+		"outcome": "goal",
+		"reason_tags": ["inside_cut"],
+	}])
+	_expect(commentary.size() == 1, "文字直播应为每个关键事件生成一条文本")
+	_expect(str(commentary[0]).contains("12"), "文字直播必须包含分钟")
+	_expect(str(commentary[0]).contains("射门") or str(commentary[0]).contains("进球"), "文字直播必须包含事件文本")
+
+
+func _test_report_builder_summarizes_reason_tags() -> void:
+	var script = load("res://scripts/services/report_builder.gd")
+	_expect(script != null, "ReportBuilder 脚本必须存在")
+	if script == null:
+		return
+
+	var report: Dictionary = script.build({
+		"score": {"home": 1, "away": 0},
+		"stats": {"home": {"shots": 5, "goals": 1}, "away": {"shots": 3, "goals": 0}},
+		"events": _sample_output_events(),
+	})
+	for key in ["summary", "key_stats", "tactical_takeaways", "player_notes", "recommendations"]:
+		_expect(report.has(key), "赛后报告必须包含字段: %s" % key)
+	_expect(_array_text_contains(report.get("tactical_takeaways", []), "high_press"), "赛后报告应汇总 high_press 原因标签")
+	_expect(report.get("recommendations", []).size() > 0, "赛后报告应给出调整建议")
+
+
 func _load_items(path: String) -> Array:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
@@ -338,3 +376,18 @@ func _count_reason_tag(events: Array, reason_tag: String) -> int:
 		if event is Dictionary and _array_has_value(event.get("reason_tags", []), reason_tag):
 			count += 1
 	return count
+
+
+func _sample_output_events() -> Array:
+	return [
+		{"minute": 8, "team_id": "home", "event_type": "recovery", "outcome": "success", "reason_tags": ["high_press"]},
+		{"minute": 24, "team_id": "home", "event_type": "chance_created", "outcome": "success", "reason_tags": ["inside_cut"]},
+		{"minute": 61, "team_id": "home", "event_type": "recovery", "outcome": "success", "reason_tags": ["high_press"]},
+	]
+
+
+func _array_text_contains(values: Array, expected: String) -> bool:
+	for value in values:
+		if str(value).contains(expected):
+			return true
+	return false
