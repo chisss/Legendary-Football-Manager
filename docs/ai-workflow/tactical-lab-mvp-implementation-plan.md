@@ -142,19 +142,19 @@ Expected: PASS for event-shape tests.
 - Create: `scripts/domain/simulators/staged_match_simulator.gd`
 - Test: `tests/simulation/test_tactical_lab.gd`
 
-- [ ] **Step 1: Write failing simulation tests**
+- [x] **Step 1: Write failing simulation tests**
 
 Assert same seed returns the same event list. Assert high pressing creates more `high_press` tags than low pressing over 20 simulated matches.
 
-- [ ] **Step 2: Run test to verify failure**
+- [x] **Step 2: Run test to verify failure**
 
 Expected: FAIL because simulator does not exist.
 
-- [ ] **Step 3: Implement staged simulation**
+- [x] **Step 3: Implement staged simulation**
 
 Implement phases: `recover_possession`, `build_from_back`, `progress_midfield`, `create_chance`, `finish_chance`, and `transition`. Each phase can emit events and update stats.
 
-- [ ] **Step 4: Run tests**
+- [x] **Step 4: Run tests**
 
 Expected: PASS for determinism and pressing influence tests.
 

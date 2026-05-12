@@ -14,6 +14,8 @@ func run() -> Array[String]:
 	_test_random_stream_repeats_same_seed()
 	_test_random_stream_differs_by_seed()
 	_test_match_event_factory_shape()
+	_test_staged_simulator_repeats_same_seed()
+	_test_staged_simulator_pressing_changes_events()
 	return failures
 
 
@@ -155,6 +157,39 @@ func _test_match_event_factory_shape() -> void:
 	_expect(_array_has_value(event.get("reason_tags", []), "inside_cut"), "MatchEvent 应保留 reason_tags")
 
 
+func _test_staged_simulator_repeats_same_seed() -> void:
+	var script = load("res://scripts/domain/simulators/staged_match_simulator.gd")
+	_expect(script != null, "StagedMatchSimulator 脚本必须存在")
+	if script == null:
+		return
+
+	var simulator = script.new()
+	var input := _sample_match_input(_sample_tactic(72), 2468)
+	var first_result: Dictionary = simulator.simulate(input)
+	var second_result: Dictionary = simulator.simulate(input)
+	_expect(first_result.get("events", []) == second_result.get("events", []), "同一 seed 的比赛事件必须完全一致")
+	_expect(first_result.has("score"), "模拟结果必须包含 score")
+	_expect(first_result.has("stats"), "模拟结果必须包含 stats")
+	_expect(first_result.get("events", []).size() > 0, "模拟器应产生关键比赛事件")
+
+
+func _test_staged_simulator_pressing_changes_events() -> void:
+	var script = load("res://scripts/domain/simulators/staged_match_simulator.gd")
+	_expect(script != null, "StagedMatchSimulator 脚本必须存在")
+	if script == null:
+		return
+
+	var simulator = script.new()
+	var high_press_count := 0
+	var low_press_count := 0
+	for seed in range(20):
+		var high_result: Dictionary = simulator.simulate(_sample_match_input(_sample_tactic(88), 1000 + seed))
+		var low_result: Dictionary = simulator.simulate(_sample_match_input(_sample_tactic(22), 1000 + seed))
+		high_press_count += _count_reason_tag(high_result.get("events", []), "high_press")
+		low_press_count += _count_reason_tag(low_result.get("events", []), "high_press")
+	_expect(high_press_count > low_press_count, "高压迫战术应比低压迫战术产生更多 high_press 事件")
+
+
 func _load_items(path: String) -> Array:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
@@ -261,3 +296,45 @@ func _random_sequence(stream, count: int) -> Array:
 	for index in range(count):
 		values.append(stream.next_float())
 	return values
+
+
+func _sample_match_input(home_tactic: Dictionary, seed: int) -> Dictionary:
+	return {
+		"home_team": _sample_team("home"),
+		"away_team": _sample_team("away"),
+		"home_tactic": home_tactic,
+		"away_tactic": _sample_tactic(45),
+		"seed": seed,
+	}
+
+
+func _sample_team(team_id: String) -> Dictionary:
+	return {
+		"id": team_id,
+		"name": "%s Test Club" % team_id.capitalize(),
+		"players": [
+			_sample_player({"pressing_willingness": 72, "inside_cut": 65}, {"stamina": 78, "work_rate": 76, "decision": 70, "vision": 66}),
+			_sample_player({"pressing_willingness": 60, "inside_cut": 42}, {"stamina": 68, "work_rate": 66, "decision": 64, "vision": 62}),
+			_sample_player({"pressing_willingness": 58, "inside_cut": 35}, {"stamina": 64, "work_rate": 62, "decision": 60, "vision": 58}),
+		],
+	}
+
+
+func _sample_tactic(pressing: int) -> Dictionary:
+	return {
+		"id": "sample_tactic_%s" % pressing,
+		"team_tactic": {"pressing": pressing, "tempo": 58, "passing_risk": 52, "defensive_line": pressing},
+		"slots": [
+			_sample_slot({"pressing_participation": pressing, "inside_cut": 70, "risk_taking": 55}),
+			_sample_slot({"pressing_participation": max(0, pressing - 10), "inside_cut": 40, "risk_taking": 45}),
+			_sample_slot({"pressing_participation": max(0, pressing - 20), "inside_cut": 35, "risk_taking": 40}),
+		],
+	}
+
+
+func _count_reason_tag(events: Array, reason_tag: String) -> int:
+	var count := 0
+	for event in events:
+		if event is Dictionary and _array_has_value(event.get("reason_tags", []), reason_tag):
+			count += 1
+	return count
