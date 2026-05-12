@@ -19,6 +19,7 @@ func run() -> Array[String]:
 	_test_commentary_builder_outputs_minute_text()
 	_test_report_builder_summarizes_reason_tags()
 	_test_tactical_lab_service_runs_experiment()
+	_test_tactical_lab_scene_loads()
 	return failures
 
 
@@ -246,6 +247,17 @@ func _test_tactical_lab_service_runs_experiment() -> void:
 	_expect(result.get("commentary", []).size() > 0, "TacticalLabService 应返回文字直播")
 	_expect(result.get("fit_summary", []).size() > 0, "TacticalLabService 应返回适配度摘要")
 	service.free()
+
+
+func _test_tactical_lab_scene_loads() -> void:
+	var packed_scene = load("res://scenes/ui/tactical_lab.tscn")
+	_expect(packed_scene != null, "Tactical Lab 场景必须存在")
+	if packed_scene == null:
+		return
+
+	var instance = packed_scene.instantiate()
+	_expect(instance is Control, "Tactical Lab 场景根节点必须是 Control")
+	instance.free()
 
 
 func _load_items(path: String) -> Array:

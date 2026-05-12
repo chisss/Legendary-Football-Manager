@@ -219,23 +219,23 @@ Expected: PASS for integration test.
 - Modify: `project.godot`
 - Test: `tests/simulation/test_tactical_lab.gd`
 
-- [ ] **Step 1: Write failing scene test**
+- [x] **Step 1: Write failing scene test**
 
 Assert `res://scenes/ui/tactical_lab.tscn` can be loaded and instantiated.
 
-- [ ] **Step 2: Run test to verify failure**
+- [x] **Step 2: Run test to verify failure**
 
 Expected: FAIL because scene does not exist.
 
-- [ ] **Step 3: Create UI scene**
+- [x] **Step 3: Create UI scene**
 
 Create a single-screen Control scene with team selectors, tactic sliders, slot list, fit panel, run button, commentary panel, and report panel.
 
-- [ ] **Step 4: Implement controller**
+- [x] **Step 4: Implement controller**
 
 Connect run button to `TacticalLabService.run_experiment()` and render commentary/report text into UI labels or rich text controls.
 
-- [ ] **Step 5: Run tests**
+- [x] **Step 5: Run tests**
 
 Expected: PASS for scene load test and all domain tests.
 

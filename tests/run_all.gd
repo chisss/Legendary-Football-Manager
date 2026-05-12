@@ -25,7 +25,7 @@ func _run_all() -> void:
 
 func _test_project_settings() -> void:
 	_expect(ProjectSettings.get_setting("application/config/name") == "Legendary Football Manager", "project name should be configured")
-	_expect(ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/ui/main.tscn", "main scene should point to scenes/ui/main.tscn")
+	_expect(ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/ui/tactical_lab.tscn", "main scene should point to scenes/ui/tactical_lab.tscn")
 
 
 func _test_required_files() -> void:

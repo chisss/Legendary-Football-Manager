@@ -10,7 +10,7 @@ const StagedMatchSimulator = preload("res://scripts/domain/simulators/staged_mat
 const TacticModel = preload("res://scripts/domain/models/tactic_model.gd")
 
 
-func run_experiment(home_id: String, away_id: String, tactic_id: String, seed: int) -> Dictionary:
+func run_experiment(home_id: String, away_id: String, tactic_id: String, seed: int, tactic_overrides: Dictionary = {}) -> Dictionary:
 	var data := _load_data()
 	var players: Array = data.get("players", [])
 	var tactics: Array = data.get("tactics", [])
@@ -20,6 +20,7 @@ func run_experiment(home_id: String, away_id: String, tactic_id: String, seed: i
 	var home_tactic := _tactic_from_data(tactic_id, tactics)
 	var away_tactic := _tactic_from_data("tactic_balanced_442", tactics)
 
+	_apply_team_tactic_overrides(home_tactic, tactic_overrides)
 	_assign_players_to_slots(home_tactic, home_team.get("players", []))
 	_assign_players_to_slots(away_tactic, away_team.get("players", []))
 
@@ -64,6 +65,18 @@ func _tactic_from_data(tactic_id: String, tactics: Array) -> Dictionary:
 	if tactic.is_empty() and not tactics.is_empty() and tactics[0] is Dictionary:
 		tactic = tactics[0]
 	return TacticModel.from_dict(tactic).duplicate(true)
+
+
+func _apply_team_tactic_overrides(tactic: Dictionary, tactic_overrides: Dictionary) -> void:
+	if tactic_overrides.is_empty():
+		return
+
+	var team_tactic: Dictionary = tactic.get("team_tactic", {})
+	for key in tactic_overrides.keys():
+		team_tactic[key] = tactic_overrides[key]
+		if key in ["pressing", "tempo"]:
+			tactic[key] = tactic_overrides[key]
+	tactic["team_tactic"] = team_tactic
 
 
 func _assign_players_to_slots(tactic: Dictionary, players: Array) -> void:

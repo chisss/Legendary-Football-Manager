@@ -1,0 +1,173 @@
+[gd_scene load_steps=2 format=3 uid="uid://lfm_tactical_lab"]
+
+[ext_resource type="Script" path="res://scripts/app/tactical_lab_controller.gd" id="1_tactical_lab"]
+
+[node name="TacticalLab" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tactical_lab")
+
+[node name="Workspace" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Root" type="VBoxContainer" parent="Workspace"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="HBoxContainer" parent="Workspace/Root"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Workspace/Root/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Tactical Lab"
+
+[node name="RunButton" type="Button" parent="Workspace/Root/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Run Simulation"
+
+[node name="Selectors" type="GridContainer" parent="Workspace/Root"]
+layout_mode = 2
+columns = 2
+
+[node name="HomeTeamLabel" type="Label" parent="Workspace/Root/Selectors"]
+layout_mode = 2
+text = "Home"
+
+[node name="HomeTeamOption" type="OptionButton" parent="Workspace/Root/Selectors"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="AwayTeamLabel" type="Label" parent="Workspace/Root/Selectors"]
+layout_mode = 2
+text = "Away"
+
+[node name="AwayTeamOption" type="OptionButton" parent="Workspace/Root/Selectors"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TacticLabel" type="Label" parent="Workspace/Root/Selectors"]
+layout_mode = 2
+text = "Tactic"
+
+[node name="TacticOption" type="OptionButton" parent="Workspace/Root/Selectors"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Sliders" type="GridContainer" parent="Workspace/Root"]
+layout_mode = 2
+columns = 2
+
+[node name="PressingLabel" type="Label" parent="Workspace/Root/Sliders"]
+layout_mode = 2
+text = "Pressing"
+
+[node name="PressingSlider" type="HSlider" parent="Workspace/Root/Sliders"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 100.0
+value = 50.0
+
+[node name="TempoLabel" type="Label" parent="Workspace/Root/Sliders"]
+layout_mode = 2
+text = "Tempo"
+
+[node name="TempoSlider" type="HSlider" parent="Workspace/Root/Sliders"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 100.0
+value = 50.0
+
+[node name="PassingRiskLabel" type="Label" parent="Workspace/Root/Sliders"]
+layout_mode = 2
+text = "Passing Risk"
+
+[node name="PassingRiskSlider" type="HSlider" parent="Workspace/Root/Sliders"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 100.0
+value = 50.0
+
+[node name="Panels" type="HBoxContainer" parent="Workspace/Root"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="LeftPanel" type="VBoxContainer" parent="Workspace/Root/Panels"]
+layout_mode = 2
+size_flags_horizontal = 1
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="SlotsLabel" type="Label" parent="Workspace/Root/Panels/LeftPanel"]
+layout_mode = 2
+text = "Roles"
+
+[node name="SlotList" type="ItemList" parent="Workspace/Root/Panels/LeftPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(280, 180)
+size_flags_vertical = 3
+
+[node name="FitLabel" type="Label" parent="Workspace/Root/Panels/LeftPanel"]
+layout_mode = 2
+text = "Fit"
+
+[node name="FitText" type="RichTextLabel" parent="Workspace/Root/Panels/LeftPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(280, 220)
+size_flags_vertical = 3
+fit_content = true
+
+[node name="RightPanel" type="VBoxContainer" parent="Workspace/Root/Panels"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="CommentaryLabel" type="Label" parent="Workspace/Root/Panels/RightPanel"]
+layout_mode = 2
+text = "Commentary"
+
+[node name="CommentaryText" type="RichTextLabel" parent="Workspace/Root/Panels/RightPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(620, 230)
+size_flags_vertical = 3
+fit_content = true
+
+[node name="ReportLabel" type="Label" parent="Workspace/Root/Panels/RightPanel"]
+layout_mode = 2
+text = "Report"
+
+[node name="ReportText" type="RichTextLabel" parent="Workspace/Root/Panels/RightPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(620, 260)
+size_flags_vertical = 3
+fit_content = true
