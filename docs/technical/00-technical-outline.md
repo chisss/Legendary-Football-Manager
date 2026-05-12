@@ -145,7 +145,7 @@ UI 使用 Godot Control 节点构建。页面应围绕玩家工作流，而不�
 - 表格型数值、平衡调参、外部工具处理：可以使用 CSV。
 - 需要 Godot Inspector 直接编辑、复用内建序列化：使用 Resource。
 
-所有核心实体必须有稳定 ID，例如 `club_legend_city`、`player_0001`、`league_premier_alpha`。
+所有核心实体必须有稳定 ID，例如 `club_fc_bayern_munchen`、`player_fc_bayern_munchen_28049320`、`league_elite_experiment`。
 
 数据进入游戏前必须经过校验：
 

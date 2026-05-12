@@ -2,12 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cq181apqfkyh1"
-valid=false
+uid="uid://duj27jen53k10"
+path="res://.godot/imported/stadium.jpg-3b3d11ce3269a4d2191b810c955eeba9.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
-source_file="res://resources/images/clubs/club_paris_saint_germain/stadium.webp"
+source_file="res://resources/images/clubs/club_paris_saint_germain/stadium.jpg"
+dest_files=["res://.godot/imported/stadium.jpg-3b3d11ce3269a4d2191b810c955eeba9.ctex"]
 
 [params]
 

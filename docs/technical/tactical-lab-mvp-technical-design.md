@@ -63,7 +63,7 @@ Tactical Lab UI
 球员 JSON 需要扩展：
 
 ```json
-{"id":"player_0001","positions":["GK"],"attributes":{"passing":52,"stamina":68,"decision":74},"preferences":{"pressing_willingness":45,"risk_taking":35},"condition":{"fitness":100,"morale":60}}
+{"id":"player_fc_bayern_munchen_28049320","club_id":"club_fc_bayern_munchen","positions":["GK"],"attributes":{"passing":52,"stamina":68,"decision":74},"preferences":{"pressing_willingness":45,"risk_taking":35},"condition":{"fitness":100,"morale":60}}
 ```
 
 战术 JSON 需要扩展：

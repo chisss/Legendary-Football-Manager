@@ -41,6 +41,7 @@ const clubMeta = {
     city: "Paris",
     country: "France",
     stadium_name: "Parc des Princes",
+    stadium_asset_extension: "jpg",
     reputation: 92,
     budget: 190000000,
     wage_budget: 6900000,
@@ -194,6 +195,13 @@ function writeJson(relativePath, payload) {
   fs.writeFileSync(filePath, `${JSON.stringify(payload, null, 2)}\n`);
 }
 
+function detectImageExtension(buffer) {
+  if (buffer.subarray(0, 4).toString("ascii") === "RIFF" && buffer.subarray(8, 12).toString("ascii") === "WEBP") return "webp";
+  if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) return "jpg";
+  if (buffer.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "png";
+  return "";
+}
+
 function download(url, destination) {
   return new Promise((resolve, reject) => {
     fs.mkdirSync(path.dirname(destination), { recursive: true });
@@ -222,6 +230,12 @@ function download(url, destination) {
           reject(new Error(`Image download too small: ${url}`));
           return;
         }
+        const actualExtension = detectImageExtension(buffer);
+        const expectedExtension = path.extname(destination).slice(1).toLowerCase().replace("jpeg", "jpg");
+        if (!actualExtension || actualExtension !== expectedExtension) {
+          reject(new Error(`Image format mismatch: expected .${expectedExtension}, got .${actualExtension || "unknown"} from ${url}`));
+          return;
+        }
         fs.writeFileSync(destination, buffer);
         resolve();
       });
@@ -239,6 +253,7 @@ const downloads = [];
 for (const team of sources) {
   const meta = clubMeta[team.id];
   const stadiumUrl = pickStadiumUrl(team);
+  const stadiumExtension = meta.stadium_asset_extension || "webp";
   const club = {
     id: meta.id,
     name: meta.name,
@@ -254,7 +269,7 @@ for (const team of sources) {
     },
     assets: {
       logo: `res://resources/images/clubs/${meta.id}/logo.webp`,
-      stadium: `res://resources/images/clubs/${meta.id}/stadium.webp`,
+      stadium: `res://resources/images/clubs/${meta.id}/stadium.${stadiumExtension}`,
       source_logo_url: team.logo_url,
       source_stadium_url: stadiumUrl,
     },
@@ -267,7 +282,7 @@ for (const team of sources) {
   };
   clubs.push(club);
   downloads.push([team.logo_url, path.join(root, "resources/images/clubs", meta.id, "logo.webp")]);
-  downloads.push([stadiumUrl, path.join(root, "resources/images/clubs", meta.id, "stadium.webp")]);
+  downloads.push([stadiumUrl, path.join(root, "resources/images/clubs", meta.id, `stadium.${stadiumExtension}`)]);
   assetSources.push({ id: meta.id, type: "club", page_url: team.url, logo_url: team.logo_url, stadium_url: stadiumUrl });
 
   team.players.forEach((rawPlayer, index) => {

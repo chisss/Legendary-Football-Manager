@@ -1,0 +1,257 @@
+[gd_scene load_steps=3 format=3 uid="uid://lfm_game_shell"]
+
+[ext_resource type="Script" path="res://scripts/app/game_shell_controller.gd" id="1_shell"]
+[ext_resource type="PackedScene" path="res://scenes/ui/tactical_lab.tscn" id="2_tactical_lab"]
+
+[node name="GameShell" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_shell")
+
+[node name="ShellMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ShellRows" type="HBoxContainer" parent="ShellMargin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Sidebar" type="PanelContainer" parent="ShellMargin/ShellRows"]
+layout_mode = 2
+custom_minimum_size = Vector2(220, 0)
+size_flags_vertical = 3
+
+[node name="SidebarItems" type="VBoxContainer" parent="ShellMargin/ShellRows/Sidebar"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GameTitleLabel" type="Label" parent="ShellMargin/ShellRows/Sidebar/SidebarItems"]
+layout_mode = 2
+text = "Legendary FM"
+
+[node name="DashboardNavButton" type="Button" parent="ShellMargin/ShellRows/Sidebar/SidebarItems"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Dashboard"
+
+[node name="InboxNavButton" type="Button" parent="ShellMargin/ShellRows/Sidebar/SidebarItems"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Inbox"
+
+[node name="SquadNavButton" type="Button" parent="ShellMargin/ShellRows/Sidebar/SidebarItems"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Squad"
+
+[node name="TacticsNavButton" type="Button" parent="ShellMargin/ShellRows/Sidebar/SidebarItems"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tactics"
+
+[node name="MatchNavButton" type="Button" parent="ShellMargin/ShellRows/Sidebar/SidebarItems"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Match"
+
+[node name="ReportsNavButton" type="Button" parent="ShellMargin/ShellRows/Sidebar/SidebarItems"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reports"
+
+[node name="ClubNavButton" type="Button" parent="ShellMargin/ShellRows/Sidebar/SidebarItems"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Club"
+
+[node name="SidebarSpacer" type="Control" parent="ShellMargin/ShellRows/Sidebar/SidebarItems"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SeasonLabel" type="Label" parent="ShellMargin/ShellRows/Sidebar/SidebarItems"]
+layout_mode = 2
+text = "MVP Season"
+
+[node name="ContentPanel" type="PanelContainer" parent="ShellMargin/ShellRows"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ContentRoot" type="VBoxContainer" parent="ShellMargin/ShellRows/ContentPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="HBoxContainer" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PageTitleLabel" type="Label" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Dashboard"
+
+[node name="ClubStatusLabel" type="Label" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/Header"]
+layout_mode = 2
+text = "FC Bayern Experiment Save"
+
+[node name="PageStack" type="Control" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="DashboardPage" type="VBoxContainer" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="DashboardHeading" type="Label" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack/DashboardPage"]
+layout_mode = 2
+text = "Manager Overview"
+
+[node name="DashboardSummary" type="RichTextLabel" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack/DashboardPage"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Next action: prepare a match plan in Tactical Lab.\n\nMVP focus: squad state, tactical setup, match simulation, and reports."
+fit_content = true
+
+[node name="InboxPage" type="VBoxContainer" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="InboxHeading" type="Label" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack/InboxPage"]
+layout_mode = 2
+text = "Inbox"
+
+[node name="InboxSummary" type="RichTextLabel" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack/InboxPage"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Board messages, player feedback, staff notes, and match notifications will collect here."
+fit_content = true
+
+[node name="SquadPage" type="VBoxContainer" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="SquadHeading" type="Label" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack/SquadPage"]
+layout_mode = 2
+text = "Squad"
+
+[node name="SquadSummary" type="RichTextLabel" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack/SquadPage"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Player table, position filters, attribute scan, role fit, and selection shortcuts will live here."
+fit_content = true
+
+[node name="TacticsPage" type="Control" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TacticalLab" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack/TacticsPage" instance=ExtResource("2_tactical_lab")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MatchPage" type="VBoxContainer" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="MatchHeading" type="Label" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack/MatchPage"]
+layout_mode = 2
+text = "Match Center"
+
+[node name="MatchSummary" type="RichTextLabel" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack/MatchPage"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "The match flow will start from a chosen tactic, run the AI simulation, and summarize key events."
+fit_content = true
+
+[node name="ReportsPage" type="VBoxContainer" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="ReportsHeading" type="Label" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack/ReportsPage"]
+layout_mode = 2
+text = "Reports"
+
+[node name="ReportsSummary" type="RichTextLabel" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack/ReportsPage"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Tactical tags, player fit, match observations, and simulation trends will become staff reports."
+fit_content = true
+
+[node name="ClubPage" type="VBoxContainer" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="ClubHeading" type="Label" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack/ClubPage"]
+layout_mode = 2
+text = "Club"
+
+[node name="ClubSummary" type="RichTextLabel" parent="ShellMargin/ShellRows/ContentPanel/ContentRoot/PageStack/ClubPage"]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Budget, reputation, stadium, facilities, and ownership context will define the club layer."
+fit_content = true

@@ -72,6 +72,16 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
+[node name="SeedLabel" type="Label" parent="Workspace/Root/Selectors"]
+layout_mode = 2
+text = "Seed"
+
+[node name="SeedLineEdit" type="LineEdit" parent="Workspace/Root/Selectors"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "20260512"
+
 [node name="Sliders" type="GridContainer" parent="Workspace/Root"]
 layout_mode = 2
 columns = 2
@@ -132,6 +142,42 @@ unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(280, 180)
 size_flags_vertical = 3
+
+[node name="RolePresetLabel" type="Label" parent="Workspace/Root/Panels/LeftPanel"]
+layout_mode = 2
+text = "Role Preset"
+
+[node name="RolePresetRow" type="HBoxContainer" parent="Workspace/Root/Panels/LeftPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RolePresetOption" type="OptionButton" parent="Workspace/Root/Panels/LeftPanel/RolePresetRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ApplyRoleButton" type="Button" parent="Workspace/Root/Panels/LeftPanel/RolePresetRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Apply"
+
+[node name="PlayerLabel" type="Label" parent="Workspace/Root/Panels/LeftPanel"]
+layout_mode = 2
+text = "Player"
+
+[node name="PlayerRow" type="HBoxContainer" parent="Workspace/Root/Panels/LeftPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PlayerOption" type="OptionButton" parent="Workspace/Root/Panels/LeftPanel/PlayerRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ApplyPlayerButton" type="Button" parent="Workspace/Root/Panels/LeftPanel/PlayerRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Assign"
 
 [node name="FitLabel" type="Label" parent="Workspace/Root/Panels/LeftPanel"]
 layout_mode = 2

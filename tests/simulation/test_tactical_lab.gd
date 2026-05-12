@@ -19,6 +19,9 @@ func run() -> Array[String]:
 	_test_commentary_builder_outputs_minute_text()
 	_test_report_builder_summarizes_reason_tags()
 	_test_tactical_lab_service_runs_experiment()
+	_test_tactical_lab_service_repeats_fixed_seed()
+	_test_tactical_lab_service_applies_slot_overrides()
+	_test_tactical_lab_service_preserves_assigned_slot_player()
 	_test_tactical_lab_scene_loads()
 	return failures
 
@@ -249,6 +252,68 @@ func _test_tactical_lab_service_runs_experiment() -> void:
 	service.free()
 
 
+func _test_tactical_lab_service_repeats_fixed_seed() -> void:
+	var script = load("res://scripts/services/tactical_lab_service.gd")
+	_expect(script != null, "TacticalLabService 脚本必须存在")
+	if script == null:
+		return
+
+	var service = script.new()
+	var first_result: Dictionary = service.run_experiment("club_fc_bayern_munchen", "club_real_madrid", "tactic_attacking_433", 424242)
+	var second_result: Dictionary = service.run_experiment("club_fc_bayern_munchen", "club_real_madrid", "tactic_attacking_433", 424242)
+	_expect(first_result.get("events", []) == second_result.get("events", []), "TacticalLabService 固定 seed 必须复现相同事件")
+	_expect(first_result.get("score", {}) == second_result.get("score", {}), "TacticalLabService 固定 seed 必须复现相同比分")
+	service.free()
+
+
+func _test_tactical_lab_service_applies_slot_overrides() -> void:
+	var script = load("res://scripts/services/tactical_lab_service.gd")
+	_expect(script != null, "TacticalLabService 脚本必须存在")
+	if script == null:
+		return
+
+	var service = script.new()
+	var result: Dictionary = service.run_experiment("club_fc_bayern_munchen", "club_real_madrid", "tactic_attacking_433", 515151, {
+		"team_tactic": {"pressing": 77, "tempo": 72, "passing_risk": 68},
+		"slot_overrides": {
+			"amr": {
+				"role_id": "inverted_creator",
+				"role_name": "内切组织者",
+				"behavior": {"inside_cut": 92, "risk_taking": 74, "freedom": 78}
+			}
+		}
+	})
+	var applied_tactic: Dictionary = result.get("applied_tactic", {})
+	var amr_slot: Dictionary = _find_slot(applied_tactic.get("slots", []), "amr")
+	var behavior: Dictionary = amr_slot.get("behavior", {})
+	_expect(applied_tactic.get("team_tactic", {}).get("pressing") == 77, "球队战术覆盖必须写入 applied_tactic")
+	_expect(amr_slot.get("role_id", "") == "inverted_creator", "职责覆盖必须保留 role_id")
+	_expect(behavior.get("inside_cut") == 92, "职责覆盖必须写入槽位行为")
+	_expect(behavior.get("freedom") == 78, "职责覆盖必须影响自由度")
+	service.free()
+
+
+func _test_tactical_lab_service_preserves_assigned_slot_player() -> void:
+	var script = load("res://scripts/services/tactical_lab_service.gd")
+	_expect(script != null, "TacticalLabService 脚本必须存在")
+	if script == null:
+		return
+
+	var service = script.new()
+	var selected_player_id := "player_fc_bayern_munchen_29221846"
+	var result: Dictionary = service.run_experiment("club_fc_bayern_munchen", "club_real_madrid", "tactic_attacking_433", 616161, {
+		"slot_overrides": {
+			"amr": {"player_id": selected_player_id}
+		}
+	})
+	var applied_tactic: Dictionary = result.get("applied_tactic", {})
+	var amr_slot: Dictionary = _find_slot(applied_tactic.get("slots", []), "amr")
+	var amr_fit: Dictionary = _find_fit(result.get("fit_summary", []), "amr")
+	_expect(amr_slot.get("player_id", "") == selected_player_id, "显式指定球员必须保留在应用战术槽位")
+	_expect(amr_fit.get("player_id", "") == selected_player_id, "适配度必须基于显式指定球员计算")
+	service.free()
+
+
 func _test_tactical_lab_scene_loads() -> void:
 	var packed_scene = load("res://scenes/ui/tactical_lab.tscn")
 	_expect(packed_scene != null, "Tactical Lab 场景必须存在")
@@ -408,6 +473,20 @@ func _count_reason_tag(events: Array, reason_tag: String) -> int:
 		if event is Dictionary and _array_has_value(event.get("reason_tags", []), reason_tag):
 			count += 1
 	return count
+
+
+func _find_slot(slots: Array, slot_id: String) -> Dictionary:
+	for slot in slots:
+		if slot is Dictionary and str(slot.get("slot_id", "")) == slot_id:
+			return slot
+	return {}
+
+
+func _find_fit(fit_summary: Array, slot_id: String) -> Dictionary:
+	for fit in fit_summary:
+		if fit is Dictionary and str(fit.get("slot_id", "")) == slot_id:
+			return fit
+	return {}
 
 
 func _sample_output_events() -> Array:
