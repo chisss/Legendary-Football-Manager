@@ -119,19 +119,19 @@ Expected: PASS for deterministic random tests.
 - Create: `scripts/domain/models/match_event.gd`
 - Test: `tests/simulation/test_tactical_lab.gd`
 
-- [ ] **Step 1: Write failing event tests**
+- [x] **Step 1: Write failing event tests**
 
 Assert an event dictionary contains `minute`, `phase`, `team_id`, `player_ids`, `zone`, `event_type`, `outcome`, `reason_tags`, `confidence`, and `future_2d_hint`.
 
-- [ ] **Step 2: Run test to verify failure**
+- [x] **Step 2: Run test to verify failure**
 
 Expected: FAIL because `MatchEvent` does not exist.
 
-- [ ] **Step 3: Implement event factory**
+- [x] **Step 3: Implement event factory**
 
 Create `MatchEvent.create(...)` that returns a dictionary with all required fields and default empty arrays/dictionaries.
 
-- [ ] **Step 4: Run tests**
+- [x] **Step 4: Run tests**
 
 Expected: PASS for event-shape tests.
 

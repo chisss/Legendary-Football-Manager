@@ -13,6 +13,7 @@ func run() -> Array[String]:
 	_test_fit_rewards_high_press_attributes()
 	_test_random_stream_repeats_same_seed()
 	_test_random_stream_differs_by_seed()
+	_test_match_event_factory_shape()
 	return failures
 
 
@@ -127,6 +128,31 @@ func _test_random_stream_differs_by_seed() -> void:
 	var first_stream = script.new(12345)
 	var second_stream = script.new(54321)
 	_expect(_random_sequence(first_stream, 5) != _random_sequence(second_stream, 5), "不同 seed 应产生不同随机序列")
+
+
+func _test_match_event_factory_shape() -> void:
+	var script = load("res://scripts/domain/models/match_event.gd")
+	_expect(script != null, "MatchEvent 脚本必须存在")
+	if script == null:
+		return
+
+	var event: Dictionary = script.create({
+		"minute": 18,
+		"phase": "create_chance",
+		"team_id": "home",
+		"event_type": "shot",
+		"outcome": "saved",
+		"zone": "right_half_space",
+		"reason_tags": ["inside_cut"],
+		"confidence": 0.72,
+	})
+	for key in ["minute", "phase", "team_id", "player_ids", "zone", "event_type", "outcome", "reason_tags", "confidence", "future_2d_hint"]:
+		_expect(event.has(key), "MatchEvent 必须包含字段: %s" % key)
+	_expect(event.get("player_ids", []) is Array, "MatchEvent player_ids 必须是数组")
+	_expect(event.get("reason_tags", []) is Array, "MatchEvent reason_tags 必须是数组")
+	_expect(event.get("future_2d_hint", {}) is Dictionary, "MatchEvent future_2d_hint 必须是字典")
+	_expect(event.get("minute") == 18, "MatchEvent 应保留 minute")
+	_expect(_array_has_value(event.get("reason_tags", []), "inside_cut"), "MatchEvent 应保留 reason_tags")
 
 
 func _load_items(path: String) -> Array:
