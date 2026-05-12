@@ -96,19 +96,19 @@ Expected: PASS for fit tests and previous data-shape tests.
 - Create: `scripts/domain/simulators/random_stream.gd`
 - Test: `tests/simulation/test_tactical_lab.gd`
 
-- [ ] **Step 1: Write failing determinism tests**
+- [x] **Step 1: Write failing determinism tests**
 
 Create two streams with seed `12345` and assert five generated floats match exactly. Create a stream with a different seed and assert the sequence differs.
 
-- [ ] **Step 2: Run test to verify failure**
+- [x] **Step 2: Run test to verify failure**
 
 Expected: FAIL because `RandomStream` does not exist.
 
-- [ ] **Step 3: Implement random stream**
+- [x] **Step 3: Implement random stream**
 
 Wrap `RandomNumberGenerator`, set `seed`, implement `next_float()` and `roll_chance(chance)`.
 
-- [ ] **Step 4: Run tests**
+- [x] **Step 4: Run tests**
 
 Expected: PASS for deterministic random tests.
 

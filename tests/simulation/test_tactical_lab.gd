@@ -11,6 +11,8 @@ func run() -> Array[String]:
 	_test_tactic_model_from_dict()
 	_test_fit_penalizes_inside_cut_conflict()
 	_test_fit_rewards_high_press_attributes()
+	_test_random_stream_repeats_same_seed()
+	_test_random_stream_differs_by_seed()
 	return failures
 
 
@@ -101,6 +103,30 @@ func _test_fit_rewards_high_press_attributes() -> void:
 	_expect(high_fit.get("score", 0) > low_fit.get("score", 0), "高耐力和高工作投入应提升高压迫适配度")
 	_expect(high_fit.get("modifiers", {}).get("execution", 0.0) > low_fit.get("modifiers", {}).get("execution", 0.0), "高压迫适配应提升执行力修正")
 	_expect(low_fit.get("modifiers", {}).get("stamina_cost", 0.0) > high_fit.get("modifiers", {}).get("stamina_cost", 0.0), "低耐力球员执行高压迫应有更高体能消耗")
+
+
+func _test_random_stream_repeats_same_seed() -> void:
+	var script = load("res://scripts/domain/simulators/random_stream.gd")
+	_expect(script != null, "RandomStream 脚本必须存在")
+	if script == null:
+		return
+
+	var first_stream = script.new(12345)
+	var second_stream = script.new(12345)
+	_expect(_random_sequence(first_stream, 5) == _random_sequence(second_stream, 5), "相同 seed 必须产生完全一致的随机序列")
+	_expect(first_stream.roll_chance(1.0), "roll_chance(1.0) 必须恒为 true")
+	_expect(not first_stream.roll_chance(0.0), "roll_chance(0.0) 必须恒为 false")
+
+
+func _test_random_stream_differs_by_seed() -> void:
+	var script = load("res://scripts/domain/simulators/random_stream.gd")
+	_expect(script != null, "RandomStream 脚本必须存在")
+	if script == null:
+		return
+
+	var first_stream = script.new(12345)
+	var second_stream = script.new(54321)
+	_expect(_random_sequence(first_stream, 5) != _random_sequence(second_stream, 5), "不同 seed 应产生不同随机序列")
 
 
 func _load_items(path: String) -> Array:
@@ -202,3 +228,10 @@ func _array_has_value(values: Array, expected) -> bool:
 		if value == expected:
 			return true
 	return false
+
+
+func _random_sequence(stream, count: int) -> Array:
+	var values: Array = []
+	for index in range(count):
+		values.append(stream.next_float())
+	return values
