@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "event_training_boost",
+      "name": "Training Boost",
+      "category": "training",
+      "description": "A player responds well to the weekly training plan."
+    },
+    {
+      "id": "event_minor_knock",
+      "name": "Minor Knock",
+      "category": "fitness",
+      "description": "A player needs a short recovery period after intense work."
+    }
+  ]
+}

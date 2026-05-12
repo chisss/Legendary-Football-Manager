@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "league_alpha",
+      "name": "Alpha League",
+      "club_ids": [
+        "club_legend_city",
+        "club_iron_harbor",
+        "club_northstar",
+        "club_rivergate"
+      ],
+      "points_for_win": 3,
+      "points_for_draw": 1,
+      "points_for_loss": 0
+    }
+  ]
+}

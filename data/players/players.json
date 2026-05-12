@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "items": [
+    {"id": "player_0001", "name": "Aiden Cross", "club_id": "club_legend_city", "position": "GK", "age": 29, "current_ability": 74, "potential": 78},
+    {"id": "player_0002", "name": "Marco Vale", "club_id": "club_legend_city", "position": "DC", "age": 27, "current_ability": 72, "potential": 75},
+    {"id": "player_0003", "name": "Elias Stone", "club_id": "club_legend_city", "position": "MC", "age": 24, "current_ability": 73, "potential": 82},
+    {"id": "player_0004", "name": "Jonas Hart", "club_id": "club_iron_harbor", "position": "ST", "age": 26, "current_ability": 71, "potential": 76},
+    {"id": "player_0005", "name": "Theo Briggs", "club_id": "club_iron_harbor", "position": "DM", "age": 30, "current_ability": 68, "potential": 69},
+    {"id": "player_0006", "name": "Luca Ren", "club_id": "club_iron_harbor", "position": "AML", "age": 22, "current_ability": 66, "potential": 80},
+    {"id": "player_0007", "name": "Milo Grant", "club_id": "club_northstar", "position": "GK", "age": 21, "current_ability": 61, "potential": 79},
+    {"id": "player_0008", "name": "Noah Pierce", "club_id": "club_northstar", "position": "DR", "age": 25, "current_ability": 63, "potential": 70},
+    {"id": "player_0009", "name": "Rafael Moss", "club_id": "club_northstar", "position": "MC", "age": 23, "current_ability": 65, "potential": 77},
+    {"id": "player_0010", "name": "Kai Mercer", "club_id": "club_rivergate", "position": "DL", "age": 28, "current_ability": 58, "potential": 62},
+    {"id": "player_0011", "name": "Owen Vale", "club_id": "club_rivergate", "position": "AMR", "age": 20, "current_ability": 57, "potential": 76},
+    {"id": "player_0012", "name": "Felix Ward", "club_id": "club_rivergate", "position": "ST", "age": 31, "current_ability": 60, "potential": 61}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "tactic_balanced_442",
+      "name": "Balanced 4-4-2",
+      "formation": "4-4-2",
+      "mentality": "balanced",
+      "pressing": 50,
+      "tempo": 50
+    },
+    {
+      "id": "tactic_attacking_433",
+      "name": "Attacking 4-3-3",
+      "formation": "4-3-3",
+      "mentality": "attacking",
+      "pressing": 68,
+      "tempo": 64
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "club_legend_city",
+      "name": "Legend City FC",
+      "city": "Legend City",
+      "reputation": 76,
+      "budget": 5200000,
+      "wage_budget": 820000
+    },
+    {
+      "id": "club_iron_harbor",
+      "name": "Iron Harbor United",
+      "city": "Iron Harbor",
+      "reputation": 70,
+      "budget": 4100000,
+      "wage_budget": 690000
+    },
+    {
+      "id": "club_northstar",
+      "name": "Northstar Athletic",
+      "city": "Northstar",
+      "reputation": 64,
+      "budget": 2800000,
+      "wage_budget": 510000
+    },
+    {
+      "id": "club_rivergate",
+      "name": "Rivergate Rovers",
+      "city": "Rivergate",
+      "reputation": 58,
+      "budget": 1800000,
+      "wage_budget": 390000
+    }
+  ]
+}

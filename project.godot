@@ -1,0 +1,39 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
+[application]
+
+config/name="Legendary Football Manager"
+config/description="A data-driven football club management and tactical simulation game."
+run/main_scene="res://scenes/ui/main.tscn"
+config/features=PackedStringArray("4.6")
+config/icon="res://resources/icons/app_icon.svg"
+
+[autoload]
+
+EventBus="*res://scripts/services/event_bus.gd"
+DataRepository="*res://scripts/services/data_repository.gd"
+SaveService="*res://scripts/services/save_service.gd"
+GameSession="*res://scripts/services/game_session.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+renderer/rendering_method="mobile"

@@ -1,0 +1,64 @@
+extends SceneTree
+
+var failures: Array[String] = []
+
+
+func _init() -> void:
+	_run_all()
+	if failures.is_empty():
+		print("All skeleton tests passed.")
+		quit(0)
+		return
+
+	for failure in failures:
+		push_error(failure)
+	quit(1)
+
+
+func _run_all() -> void:
+	_test_project_settings()
+	_test_required_files()
+	_test_static_data()
+	_test_save_service()
+
+
+func _test_project_settings() -> void:
+	_expect(ProjectSettings.get_setting("application/config/name") == "Legendary Football Manager", "project name should be configured")
+	_expect(ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/ui/main.tscn", "main scene should point to scenes/ui/main.tscn")
+
+
+func _test_required_files() -> void:
+	var paths := [
+		"res://scenes/ui/main.tscn",
+		"res://scripts/app/main.gd",
+		"res://scripts/services/data_repository.gd",
+		"res://scripts/services/save_service.gd",
+		"res://scripts/services/game_session.gd",
+		"res://scripts/services/event_bus.gd",
+	]
+	for path in paths:
+		_expect(FileAccess.file_exists(path), "required file should exist: %s" % path)
+
+
+func _test_static_data() -> void:
+	var repository = load("res://scripts/services/data_repository.gd").new()
+	get_root().add_child(repository)
+	var data: Dictionary = repository.load_all()
+	_expect(data.get("clubs", []).size() >= 4, "clubs data should include at least 4 teams")
+	_expect(data.get("players", []).size() >= 12, "players data should include at least 12 players")
+	_expect(data.get("leagues", []).size() >= 1, "leagues data should include at least 1 league")
+	repository.queue_free()
+
+
+func _test_save_service() -> void:
+	var save_service = load("res://scripts/services/save_service.gd").new()
+	get_root().add_child(save_service)
+	var save_data: Dictionary = save_service.create_new_save("club_legend_city")
+	_expect(save_data.get("schema_version") == save_service.CURRENT_SCHEMA_VERSION, "new saves should use current schema version")
+	_expect(save_service.validate_save(save_data), "new saves should validate")
+	save_service.queue_free()
+
+
+func _expect(condition: bool, message: String) -> void:
+	if not condition:
+		failures.append(message)
