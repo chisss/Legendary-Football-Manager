@@ -2,36 +2,108 @@
   "schema_version": 1,
   "items": [
     {
-      "id": "club_legend_city",
-      "name": "Legend City FC",
-      "city": "Legend City",
-      "reputation": 76,
-      "budget": 5200000,
-      "wage_budget": 820000
+      "id": "club_fc_bayern_munchen",
+      "name": "FC Bayern München",
+      "short_name": "Bayern",
+      "city": "Munich",
+      "country": "Germany",
+      "reputation": 94,
+      "budget": 170000000,
+      "wage_budget": 6500000,
+      "stadium": {
+        "name": "Allianz Arena",
+        "capacity": 60000
+      },
+      "assets": {
+        "logo": "res://resources/images/clubs/club_fc_bayern_munchen/logo.webp",
+        "stadium": "res://resources/images/clubs/club_fc_bayern_munchen/stadium.webp",
+        "source_logo_url": "https://sortitoutsi.b-cdn.net/uploads/team_sm/915.png",
+        "source_stadium_url": "https://sortitoutsi.b-cdn.net/uploads/media_2024/zzYLZscmUXkbMS908S42NpQWXEAbrxMfApCp4KSf.jpg?width=800&height=600"
+      },
+      "source": {
+        "provider": "sortitoutsi",
+        "page_url": "https://sortitoutsi.net/football-manager-2026/team/915/fc-bayern-munchen",
+        "team_id": "915",
+        "captured_at": "2026-05-12"
+      }
     },
     {
-      "id": "club_iron_harbor",
-      "name": "Iron Harbor United",
-      "city": "Iron Harbor",
-      "reputation": 70,
-      "budget": 4100000,
-      "wage_budget": 690000
+      "id": "club_real_madrid",
+      "name": "Real Madrid C.F.",
+      "short_name": "Real Madrid",
+      "city": "Madrid",
+      "country": "Spain",
+      "reputation": 98,
+      "budget": 240000000,
+      "wage_budget": 7200000,
+      "stadium": {
+        "name": "Santiago Bernabéu",
+        "capacity": 60000
+      },
+      "assets": {
+        "logo": "res://resources/images/clubs/club_real_madrid/logo.webp",
+        "stadium": "res://resources/images/clubs/club_real_madrid/stadium.webp",
+        "source_logo_url": "https://sortitoutsi.b-cdn.net/uploads/team_sm/1736.png",
+        "source_stadium_url": "https://sortitoutsi.b-cdn.net/uploads/media_2025/Q3ws4RbV4Lis4XYqvA8DDrFhXyuyncYsv2W8yZzb.jpg?width=800&height=600"
+      },
+      "source": {
+        "provider": "sortitoutsi",
+        "page_url": "https://sortitoutsi.net/football-manager-2026/team/1736/r-madrid",
+        "team_id": "1736",
+        "captured_at": "2026-05-12"
+      }
     },
     {
-      "id": "club_northstar",
-      "name": "Northstar Athletic",
-      "city": "Northstar",
-      "reputation": 64,
-      "budget": 2800000,
-      "wage_budget": 510000
+      "id": "club_paris_saint_germain",
+      "name": "Paris Saint-Germain",
+      "short_name": "PSG",
+      "city": "Paris",
+      "country": "France",
+      "reputation": 92,
+      "budget": 190000000,
+      "wage_budget": 6900000,
+      "stadium": {
+        "name": "Parc des Princes",
+        "capacity": 60000
+      },
+      "assets": {
+        "logo": "res://resources/images/clubs/club_paris_saint_germain/logo.webp",
+        "stadium": "res://resources/images/clubs/club_paris_saint_germain/stadium.webp",
+        "source_logo_url": "https://sortitoutsi.b-cdn.net/uploads/team_sm/868.png",
+        "source_stadium_url": "https://sortitoutsidospaces.b-cdn.net/media/wAOjiSDcLjqA9NJpRHB420vGv22SKAJ40cT4audT.jpg?width=800&height=600"
+      },
+      "source": {
+        "provider": "sortitoutsi",
+        "page_url": "https://sortitoutsi.net/football-manager-2026/team/868/paris-saint-germain",
+        "team_id": "868",
+        "captured_at": "2026-05-12"
+      }
     },
     {
-      "id": "club_rivergate",
-      "name": "Rivergate Rovers",
-      "city": "Rivergate",
-      "reputation": 58,
-      "budget": 1800000,
-      "wage_budget": 390000
+      "id": "club_manchester_city",
+      "name": "Manchester City",
+      "short_name": "Man City",
+      "city": "Manchester",
+      "country": "England",
+      "reputation": 96,
+      "budget": 230000000,
+      "wage_budget": 7100000,
+      "stadium": {
+        "name": "Etihad Stadium",
+        "capacity": 60000
+      },
+      "assets": {
+        "logo": "res://resources/images/clubs/club_manchester_city/logo.webp",
+        "stadium": "res://resources/images/clubs/club_manchester_city/stadium.webp",
+        "source_logo_url": "https://sortitoutsi.b-cdn.net/uploads/team_sm/679.png",
+        "source_stadium_url": "https://sortitoutsi.b-cdn.net/uploads/media_2026/ul4scjq7UpHYXzzc1j2ObIA17KWb8bLHlW968Rfz.jpg?width=800&height=600"
+      },
+      "source": {
+        "provider": "sortitoutsi",
+        "page_url": "https://sortitoutsi.net/football-manager-2026/team/679/manchester-city",
+        "team_id": "679",
+        "captured_at": "2026-05-12"
+      }
     }
   ]
 }

@@ -16,3 +16,10 @@
 - `TacticalLabService.run_experiment(home_id, away_id, tactic_id, seed, tactic_overrides := {})` 编排数据、适配度、模拟、文字直播和赛后报告。
 - 高压迫、内切、传球风险等战术原因统一通过 `reason_tags` 在事件、直播和报告之间传递。
 - Godot headless 测试需要同时检查退出码和输出中的 `SCRIPT ERROR|ERROR:`，因为脚本解析错误可能不导致非零退出码。
+
+## 2026-05-12 实验球队数据
+
+- 使用 sortitoutsi FM26 页面导入 4 支实验球队：`club_fc_bayern_munchen`、`club_real_madrid`、`club_paris_saint_germain`、`club_manchester_city`。
+- 每队导入 24 名一线队/页面表格球员，素材路径写入 `assets.logo`、`assets.stadium`、`assets.portrait`。
+- 本地素材放在 `resources/images/clubs` 与 `resources/images/players`，来源清单为 `resources/asset_sources/sortitoutsi_fm26.json`。
+- 真实队徽/肖像/球场图仅用于本地实验，发布前必须替换为原创或明确授权资源。

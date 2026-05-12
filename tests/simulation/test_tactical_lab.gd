@@ -240,7 +240,7 @@ func _test_tactical_lab_service_runs_experiment() -> void:
 		return
 
 	var service = script.new()
-	var result: Dictionary = service.run_experiment("club_legend_city", "club_iron_harbor", "tactic_attacking_433", 20260512)
+	var result: Dictionary = service.run_experiment("club_fc_bayern_munchen", "club_real_madrid", "tactic_attacking_433", 20260512)
 	for key in ["score", "events", "commentary", "report", "fit_summary"]:
 		_expect(result.has(key), "TacticalLabService 结果必须包含字段: %s" % key)
 	_expect(result.get("events", []).size() > 0, "TacticalLabService 应返回比赛事件")

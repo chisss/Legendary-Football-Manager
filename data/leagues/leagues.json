@@ -2,13 +2,13 @@
   "schema_version": 1,
   "items": [
     {
-      "id": "league_alpha",
-      "name": "Alpha League",
+      "id": "league_elite_experiment",
+      "name": "Elite Experiment League",
       "club_ids": [
-        "club_legend_city",
-        "club_iron_harbor",
-        "club_northstar",
-        "club_rivergate"
+        "club_fc_bayern_munchen",
+        "club_real_madrid",
+        "club_paris_saint_germain",
+        "club_manchester_city"
       ],
       "points_for_win": 3,
       "points_for_draw": 1,

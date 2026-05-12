@@ -1,0 +1,612 @@
+{
+  "schema_version": 1,
+  "source": "https://sortitoutsi.net/football-manager-2026",
+  "captured_at": "2026-05-12",
+  "notes": "Experimental local references for development. Check source licensing before redistribution.",
+  "items": [
+    {
+      "id": "club_fc_bayern_munchen",
+      "type": "club",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/team/915/fc-bayern-munchen",
+      "logo_url": "https://sortitoutsi.b-cdn.net/uploads/team_sm/915.png",
+      "stadium_url": "https://sortitoutsi.b-cdn.net/uploads/media_2024/zzYLZscmUXkbMS908S42NpQWXEAbrxMfApCp4KSf.jpg?width=800&height=600"
+    },
+    {
+      "id": "player_fc_bayern_munchen_28049320",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/28049320/harry-kane",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_28049320.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_92039023",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/92039023/joshua-kimmich",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_92039023.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_29221846",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/29221846/michael-olise",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_29221846.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_76049803",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/76049803/luis-diaz",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_76049803.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_16182894",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/16182894/dayot-upamecano",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_16182894.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_28124579",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/28124579/jamal-musiala",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_28124579.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_91119700",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/91119700/jonathan-tah",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_91119700.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_20041862",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/20041862/alphonso-davies",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_20041862.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_28066083",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/28066083/serge-gnabry",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_28066083.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_91104807",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/91104807/leon-goretzka",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_91104807.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_89063073",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/89063073/kim-min-jae",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_89063073.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_16147659",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/16147659/konrad-laimer",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_16147659.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_2000171034",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000171034/aleksandar-pavlovic",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000171034.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_85045409",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/85045409/raphael-guerreiro",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_85045409.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_91190673",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/91190673/josip-stanisic",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_91190673.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_45109024",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/45109024/hiroki-ito",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_45109024.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_8718372",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/8718372/manuel-neuer",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_8718372.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_12087972",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/12087972/nicolas-jackson",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_12087972.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_2000147056",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000147056/tom-bischof",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000147056.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_91207698",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/91207698/jonas-urbig",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_91207698.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_2000375662",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000375662/lennart-karl",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000375662.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_35008097",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/35008097/sven-ulreich",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_35008097.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_2000262633",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000262633/david-santos-daiber",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000262633.png"
+    },
+    {
+      "id": "player_fc_bayern_munchen_2000375648",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000375648/wisdom-mike",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000375648.png"
+    },
+    {
+      "id": "club_real_madrid",
+      "type": "club",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/team/1736/r-madrid",
+      "logo_url": "https://sortitoutsi.b-cdn.net/uploads/team_sm/1736.png",
+      "stadium_url": "https://sortitoutsi.b-cdn.net/uploads/media_2025/Q3ws4RbV4Lis4XYqvA8DDrFhXyuyncYsv2W8yZzb.jpg?width=800&height=600"
+    },
+    {
+      "id": "player_real_madrid_85139014",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/85139014/kylian-mbappe",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_85139014.png"
+    },
+    {
+      "id": "player_real_madrid_18026122",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/18026122/thibaut-courtois",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_18026122.png"
+    },
+    {
+      "id": "player_real_madrid_29232937",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/29232937/jude-bellingham",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_29232937.png"
+    },
+    {
+      "id": "player_real_madrid_78074594",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/78074594/federico-valverde",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_78074594.png"
+    },
+    {
+      "id": "player_real_madrid_19302146",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/19302146/vinicius-junior",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_19302146.png"
+    },
+    {
+      "id": "player_real_madrid_48042326",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/48042326/aurelien-tchouameni",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_48042326.png"
+    },
+    {
+      "id": "player_real_madrid_19306929",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/19306929/rodrygo",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_19306929.png"
+    },
+    {
+      "id": "player_real_madrid_49056243",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/49056243/eduardo-camavinga",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_49056243.png"
+    },
+    {
+      "id": "player_real_madrid_28104124",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/28104124/trent-alexander-arnold",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_28104124.png"
+    },
+    {
+      "id": "player_real_madrid_19273276",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/19273276/eder-militao",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_19273276.png"
+    },
+    {
+      "id": "player_real_madrid_92023410",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/92023410/antonio-rudiger",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_92023410.png"
+    },
+    {
+      "id": "player_real_madrid_67139735",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/67139735/dani-carvajal",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_67139735.png"
+    },
+    {
+      "id": "player_real_madrid_71099053",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/71099053/andriy-lunin",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_71099053.png"
+    },
+    {
+      "id": "player_real_madrid_16010162",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/16010162/david-alaba",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_16010162.png"
+    },
+    {
+      "id": "player_real_madrid_28106999",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/28106999/brahim-diaz",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_28106999.png"
+    },
+    {
+      "id": "player_real_madrid_2000032706",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000032706/alvaro-carreras",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000032706.png"
+    },
+    {
+      "id": "player_real_madrid_67245235",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/67245235/fran-garcia",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_67245235.png"
+    },
+    {
+      "id": "player_real_madrid_2000126407",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000126407/raul-asencio",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000126407.png"
+    },
+    {
+      "id": "player_real_madrid_2000077193",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000077193/arda-guler",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000077193.png"
+    },
+    {
+      "id": "player_real_madrid_85133751",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/85133751/ferland-mendy",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_85133751.png"
+    },
+    {
+      "id": "player_real_madrid_67202350",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/67202350/dani-ceballos",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_67202350.png"
+    },
+    {
+      "id": "player_real_madrid_2000143029",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000143029/gonzalo",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000143029.png"
+    },
+    {
+      "id": "player_real_madrid_2000109240",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000109240/dean-huijsen",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000109240.png"
+    },
+    {
+      "id": "player_real_madrid_2000183231",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000183231/franco-mastantuono",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000183231.png"
+    },
+    {
+      "id": "club_paris_saint_germain",
+      "type": "club",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/team/868/paris-saint-germain",
+      "logo_url": "https://sortitoutsi.b-cdn.net/uploads/team_sm/868.png",
+      "stadium_url": "https://sortitoutsidospaces.b-cdn.net/media/wAOjiSDcLjqA9NJpRHB420vGv22SKAJ40cT4audT.jpg?width=800&height=600"
+    },
+    {
+      "id": "player_paris_saint_germain_85140178",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/85140178/ousmane-dembele",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_85140178.png"
+    },
+    {
+      "id": "player_paris_saint_germain_83174762",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/83174762/vitinha",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_83174762.png"
+    },
+    {
+      "id": "player_paris_saint_germain_67228634",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/67228634/achraf-hakimi",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_67228634.png"
+    },
+    {
+      "id": "player_paris_saint_germain_83261910",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/83261910/nuno-mendes",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_83261910.png"
+    },
+    {
+      "id": "player_paris_saint_germain_19163495",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/19163495/marquinhos",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_19163495.png"
+    },
+    {
+      "id": "player_paris_saint_germain_59130638",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/59130638/khvicha-kvaratskhelia",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_59130638.png"
+    },
+    {
+      "id": "player_paris_saint_germain_2000030130",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000030130/joao-neves",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000030130.png"
+    },
+    {
+      "id": "player_paris_saint_germain_86075795",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/86075795/willian-pacho",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_86075795.png"
+    },
+    {
+      "id": "player_paris_saint_germain_67216396",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/67216396/fabian",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_67216396.png"
+    },
+    {
+      "id": "player_paris_saint_germain_2000115202",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000115202/desire-doue",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000115202.png"
+    },
+    {
+      "id": "player_paris_saint_germain_49056282",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/49056282/bradley-barcola",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_49056282.png"
+    },
+    {
+      "id": "player_paris_saint_germain_67260506",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/67260506/kang-in-lee",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_67260506.png"
+    },
+    {
+      "id": "player_paris_saint_germain_2000179712",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000179712/warren-zaire-emery",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000179712.png"
+    },
+    {
+      "id": "player_paris_saint_germain_67197145",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/67197145/lucas-hernandez",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_67197145.png"
+    },
+    {
+      "id": "player_paris_saint_germain_83209468",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/83209468/goncalo-ramos",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_83209468.png"
+    },
+    {
+      "id": "player_paris_saint_germain_49048357",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/49048357/lucas-chevalier",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_49048357.png"
+    },
+    {
+      "id": "player_paris_saint_germain_58123738",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/58123738/matvey-safonov",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_58123738.png"
+    },
+    {
+      "id": "player_paris_saint_germain_71113679",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/71113679/illia-zabarnyi",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_71113679.png"
+    },
+    {
+      "id": "player_paris_saint_germain_2000094252",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000094252/beraldo",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000094252.png"
+    },
+    {
+      "id": "player_paris_saint_germain_2000179713",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000179713/senny-mayulu",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000179713.png"
+    },
+    {
+      "id": "player_paris_saint_germain_2000385919",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000385919/ibrahim-mbaye",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000385919.png"
+    },
+    {
+      "id": "player_paris_saint_germain_2000402688",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000402688/dro",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000402688.png"
+    },
+    {
+      "id": "player_paris_saint_germain_2000288850",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000288850/quentin-ndjantou",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000288850.png"
+    },
+    {
+      "id": "player_paris_saint_germain_2000320060",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000320060/khalil-ayari",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000320060.png"
+    },
+    {
+      "id": "club_manchester_city",
+      "type": "club",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/team/679/manchester-city",
+      "logo_url": "https://sortitoutsi.b-cdn.net/uploads/team_sm/679.png",
+      "stadium_url": "https://sortitoutsi.b-cdn.net/uploads/media_2026/ul4scjq7UpHYXzzc1j2ObIA17KWb8bLHlW968Rfz.jpg?width=800&height=600"
+    },
+    {
+      "id": "player_manchester_city_29179241",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/29179241/erling-haaland",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_29179241.png"
+    },
+    {
+      "id": "player_manchester_city_67217524",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/67217524/rodri",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_67217524.png"
+    },
+    {
+      "id": "player_manchester_city_43252073",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/43252073/gianluigi-donnarumma",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_43252073.png"
+    },
+    {
+      "id": "player_manchester_city_28108494",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/28108494/phil-foden",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_28108494.png"
+    },
+    {
+      "id": "player_manchester_city_55070299",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/55070299/ruben-dias",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_55070299.png"
+    },
+    {
+      "id": "player_manchester_city_18106083",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/18106083/jeremy-doku",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_18106083.png"
+    },
+    {
+      "id": "player_manchester_city_28108033",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/28108033/marc-guehi",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_28108033.png"
+    },
+    {
+      "id": "player_manchester_city_55041632",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/55041632/bernardo-silva",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_55041632.png"
+    },
+    {
+      "id": "player_manchester_city_91205962",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/91205962/omar-marmoush",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_91205962.png"
+    },
+    {
+      "id": "player_manchester_city_28060397",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/28060397/john-stones",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_28060397.png"
+    },
+    {
+      "id": "player_manchester_city_49056279",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/49056279/rayan-cherki",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_49056279.png"
+    },
+    {
+      "id": "player_manchester_city_24060473",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/24060473/josko-gvardiol",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_24060473.png"
+    },
+    {
+      "id": "player_manchester_city_37071126",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/37071126/tijjani-reijnders",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_37071126.png"
+    },
+    {
+      "id": "player_manchester_city_29194724",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/29194724/antoine-semenyo",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_29194724.png"
+    },
+    {
+      "id": "player_manchester_city_83188780",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/83188780/matheus-nunes",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_83188780.png"
+    },
+    {
+      "id": "player_manchester_city_67276127",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/67276127/nico-gonzalez",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_67276127.png"
+    },
+    {
+      "id": "player_manchester_city_37025551",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/37025551/nathan-ake",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_37025551.png"
+    },
+    {
+      "id": "player_manchester_city_2000011972",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000011972/savinho",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000011972.png"
+    },
+    {
+      "id": "player_manchester_city_24016925",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/24016925/mateo-kovacic",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_24016925.png"
+    },
+    {
+      "id": "player_manchester_city_2000168014",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000168014/abdukodir-khusanov",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000168014.png"
+    },
+    {
+      "id": "player_manchester_city_2000101285",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000101285/nico-oreilly",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000101285.png"
+    },
+    {
+      "id": "player_manchester_city_2000098727",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/2000098727/rico-lewis",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_2000098727.png"
+    },
+    {
+      "id": "player_manchester_city_49047581",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/49047581/rayan-ait-nouri",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_49047581.png"
+    },
+    {
+      "id": "player_manchester_city_28126242",
+      "type": "player",
+      "page_url": "https://sortitoutsi.net/football-manager-2026/person/28126242/james-trafford",
+      "portrait_url": "https://sortitoutsi.b-cdn.net/uploads/iconface/iconface_28126242.png"
+    }
+  ]
+}

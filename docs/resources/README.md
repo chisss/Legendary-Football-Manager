@@ -15,3 +15,11 @@
 - 不使用真实俱乐部队徽、真实球员肖像、商业游戏截图或受保护数据库。
 - 文件名使用英文小写和下划线，例如 `club_badge_legend_city.png`。
 - 重要资源需要记录来源、授权、用途和导入设置。
+
+## 实验数据例外
+
+当前 `resources/images/clubs` 与 `resources/images/players` 下包含一批仅用于本地战术实验的真实球队素材，来源记录在 `resources/asset_sources/sortitoutsi_fm26.json`。
+
+- 用途：验证 Tactical Lab 的真实阵容、头像、队徽和球场图引用链路。
+- 限制：该批素材仅用于本地开发实验，不作为可发布资源。
+- 发布前要求：替换为原创、授权或可商用资源，并重新生成来源清单。
