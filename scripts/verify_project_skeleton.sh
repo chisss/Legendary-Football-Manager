@@ -22,14 +22,17 @@ require_text() {
 
 require_file project.godot
 require_text project.godot 'config/name="Legendary Football Manager"'
-require_text project.godot 'run/main_scene="res://scenes/ui/main.tscn"'
+require_text project.godot 'run/main_scene="res://scenes/ui/tactical_lab.tscn"'
 
 require_file scenes/ui/main.tscn
+require_file scenes/ui/tactical_lab.tscn
 require_file scripts/app/main.gd
+require_file scripts/app/tactical_lab_controller.gd
 require_file scripts/services/game_session.gd
 require_file scripts/services/data_repository.gd
 require_file scripts/services/save_service.gd
 require_file scripts/services/event_bus.gd
+require_file scripts/services/tactical_lab_service.gd
 require_file tests/run_all.gd
 
 require_dir data/clubs

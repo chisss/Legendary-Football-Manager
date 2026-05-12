@@ -246,24 +246,24 @@ Expected: PASS for scene load test and all domain tests.
 - Modify: `docs/testing/README.md`
 - Modify: `MEMORY.md`
 
-- [ ] **Step 1: Update testing docs**
+- [x] **Step 1: Update testing docs**
 
 Document the Godot headless command and the Tactical Lab test coverage expectations.
 
-- [ ] **Step 2: Run full verification**
+- [x] **Step 2: Run full verification**
 
 Run: `sh scripts/verify_project_skeleton.sh`  
 Run: `/Applications/Godot.app/Contents/MacOS/Godot --headless --path . --script res://tests/run_all.gd`  
 Expected: both commands pass with no `SCRIPT ERROR` or `ERROR:`.
 
-- [ ] **Step 3: Update memory**
+- [x] **Step 3: Update memory**
 
 Record implemented Tactical Lab modules, verification commands, and any non-obvious implementation decisions.
 
 ## Self-Review Checklist
 
-- [ ] Game-design requirements map to Tasks 1-8.
-- [ ] Technical model files are created before simulator logic.
-- [ ] Simulator determinism is tested before UI work.
-- [ ] UI consumes `TacticalLabService` and does not compute match rules.
-- [ ] All tasks have exact file paths and verification commands.
+- [x] Game-design requirements map to Tasks 1-8.
+- [x] Technical model files are created before simulator logic.
+- [x] Simulator determinism is tested before UI work.
+- [x] UI consumes `TacticalLabService` and does not compute match rules.
+- [x] All tasks have exact file paths and verification commands.
