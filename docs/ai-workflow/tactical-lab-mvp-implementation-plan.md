@@ -73,19 +73,19 @@ Run the headless command again. Expected: PASS for data-shape tests.
 - Create: `scripts/domain/rules/fit_calculator.gd`
 - Test: `tests/simulation/test_tactical_lab.gd`
 
-- [ ] **Step 1: Write failing fit tests**
+- [x] **Step 1: Write failing fit tests**
 
 Assert that a player with low `inside_cut` preference scores lower in a slot requiring high `inside_cut`. Assert high stamina and work rate improve high-press fit.
 
-- [ ] **Step 2: Run test to verify failure**
+- [x] **Step 2: Run test to verify failure**
 
 Expected: FAIL because `FitCalculator` does not exist.
 
-- [ ] **Step 3: Implement `FitCalculator.calculate(player, slot, team_tactic)`**
+- [x] **Step 3: Implement `FitCalculator.calculate(player, slot, team_tactic)`**
 
 Return `score`, `grade`, `strengths`, `conflicts`, and `modifiers`. Include `execution`, `stamina_cost`, `error_risk`, and `creativity` modifiers.
 
-- [ ] **Step 4: Run tests**
+- [x] **Step 4: Run tests**
 
 Expected: PASS for fit tests and previous data-shape tests.
 

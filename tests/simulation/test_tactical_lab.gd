@@ -9,6 +9,8 @@ func run() -> Array[String]:
 	_test_tactic_data_shape()
 	_test_player_model_from_dict()
 	_test_tactic_model_from_dict()
+	_test_fit_penalizes_inside_cut_conflict()
+	_test_fit_rewards_high_press_attributes()
 	return failures
 
 
@@ -65,6 +67,42 @@ func _test_tactic_model_from_dict() -> void:
 	_expect(tactic.get("slots", []).size() == 1, "TacticModel 应保留 slots")
 
 
+func _test_fit_penalizes_inside_cut_conflict() -> void:
+	var script = load("res://scripts/domain/rules/fit_calculator.gd")
+	_expect(script != null, "FitCalculator 脚本必须存在")
+	if script == null:
+		return
+
+	var slot := _sample_slot({"inside_cut": 85, "pressing_participation": 45})
+	var team_tactic := {"pressing": 50, "tempo": 55, "passing_risk": 50}
+	var strong_player := _sample_player({"inside_cut": 86}, {"stamina": 70, "work_rate": 68})
+	var weak_player := _sample_player({"inside_cut": 18}, {"stamina": 70, "work_rate": 68})
+	var strong_fit: Dictionary = script.calculate(strong_player, slot, team_tactic)
+	var weak_fit: Dictionary = script.calculate(weak_player, slot, team_tactic)
+
+	_expect(strong_fit.get("score", 0) > weak_fit.get("score", 0), "高内切偏好应比低内切偏好更适配内切槽位")
+	_expect(_has_all_modifier_keys(strong_fit), "适配度结果必须包含全部模拟修正")
+	_expect(_array_has_value(weak_fit.get("conflicts", []), "inside_cut"), "内切偏好不足应产生 inside_cut 冲突")
+
+
+func _test_fit_rewards_high_press_attributes() -> void:
+	var script = load("res://scripts/domain/rules/fit_calculator.gd")
+	_expect(script != null, "FitCalculator 脚本必须存在")
+	if script == null:
+		return
+
+	var slot := _sample_slot({"pressing_participation": 90})
+	var team_tactic := {"pressing": 85, "tempo": 60, "passing_risk": 50}
+	var high_press_player := _sample_player({"pressing_willingness": 78}, {"stamina": 88, "work_rate": 90})
+	var low_press_player := _sample_player({"pressing_willingness": 78}, {"stamina": 42, "work_rate": 38})
+	var high_fit: Dictionary = script.calculate(high_press_player, slot, team_tactic)
+	var low_fit: Dictionary = script.calculate(low_press_player, slot, team_tactic)
+
+	_expect(high_fit.get("score", 0) > low_fit.get("score", 0), "高耐力和高工作投入应提升高压迫适配度")
+	_expect(high_fit.get("modifiers", {}).get("execution", 0.0) > low_fit.get("modifiers", {}).get("execution", 0.0), "高压迫适配应提升执行力修正")
+	_expect(low_fit.get("modifiers", {}).get("stamina_cost", 0.0) > high_fit.get("modifiers", {}).get("stamina_cost", 0.0), "低耐力球员执行高压迫应有更高体能消耗")
+
+
 func _load_items(path: String) -> Array:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
@@ -87,3 +125,80 @@ func _load_items(path: String) -> Array:
 func _expect(condition: bool, message: String) -> void:
 	if not condition:
 		failures.append(message)
+
+
+func _sample_player(preferences: Dictionary, attributes: Dictionary) -> Dictionary:
+	var merged_preferences := {
+		"forward_runs": 50,
+		"drop_deep": 45,
+		"inside_cut": 50,
+		"byline_runs": 45,
+		"short_passing": 55,
+		"risky_passing": 50,
+		"long_shots": 45,
+		"pressing_willingness": 55,
+		"defensive_discipline": 60,
+		"risk_taking": 50,
+		"tempo_preference": 55,
+		"freedom_need": 50,
+	}
+	for key in preferences:
+		merged_preferences[key] = preferences[key]
+
+	var merged_attributes := {
+		"passing": 65,
+		"first_touch": 65,
+		"finishing": 60,
+		"long_shots": 55,
+		"stamina": 65,
+		"work_rate": 65,
+		"decision": 65,
+		"vision": 62,
+		"composure": 64,
+	}
+	for key in attributes:
+		merged_attributes[key] = attributes[key]
+
+	return {
+		"id": "player_fit_test",
+		"positions": ["AMR"],
+		"attributes": merged_attributes,
+		"preferences": merged_preferences,
+		"condition": {"fitness": 100, "morale": 60, "injury_days": 0},
+	}
+
+
+func _sample_slot(behavior: Dictionary) -> Dictionary:
+	var merged_behavior := {
+		"forward_runs": 55,
+		"drop_deep": 30,
+		"inside_cut": 50,
+		"byline_runs": 40,
+		"passing_safety": 50,
+		"risk_taking": 50,
+		"shooting_desire": 55,
+		"pressing_participation": 50,
+		"defensive_discipline": 55,
+		"freedom": 50,
+	}
+	for key in behavior:
+		merged_behavior[key] = behavior[key]
+
+	return {
+		"slot_id": "amr",
+		"position": "AMR",
+		"player_id": "player_fit_test",
+		"behavior": merged_behavior,
+	}
+
+
+func _has_all_modifier_keys(result: Dictionary) -> bool:
+	var modifiers: Dictionary = result.get("modifiers", {})
+	return modifiers.has("execution") and modifiers.has("stamina_cost") and modifiers.has("error_risk") and modifiers.has("creativity")
+
+
+func _array_has_value(values: Array, expected) -> bool:
+	for value in values:
+		if value == expected:
+			return true
+	return false
